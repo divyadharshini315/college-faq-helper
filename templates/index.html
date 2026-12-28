@@ -8,18 +8,33 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
+
 <main>
-    <h1>College FAQ Helper</h1>
+    <h1> College FAQ Helper</h1>
+    <p class="subtitle">Ask your questions here!</p>
+
     <form method="post">
         <label for="question">Your question</label>
-        <input id="question" name="question" value="{{ question }}" autofocus>
-        <button type="submit">Ask</button>
+
+        <input
+            id="question"
+            name="question"
+            placeholder="Enter your question..."
+            value="{{ question }}"
+            autofocus
+        >
+
+        <button type="submit">
+             Ask
+        </button>
     </form>
+
     {% if question %}
     <section class="reply">
-        <p>You asked: {{ question }}</p>
+        <p>💬 You asked: {{ question }}</p>
     </section>
     {% endif %}
+
 </main>
 </body>
 </html>
